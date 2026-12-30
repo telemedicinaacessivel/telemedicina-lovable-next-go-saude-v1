@@ -171,7 +171,7 @@ function HubHome() {
 
           <ul className="mt-14 grid sm:grid-cols-3 gap-4 text-sm text-muted-foreground">
             <li className="flex items-center justify-center gap-2"><Clock className="size-4 text-[color:var(--primary)]" aria-hidden /> Atendimento em até 8 minutos</li>
-            <li className="flex items-center justify-center gap-2"><Stethoscope className="size-4 text-[color:var(--primary)]" aria-hidden /> 30+ especialidades médicas</li>
+            <li className="flex items-center justify-center gap-2"><Stethoscope className="size-4 text-[color:var(--primary)]" aria-hidden /> +20 especialidades médicas</li>
             <li className="flex items-center justify-center gap-2"><ShieldCheck className="size-4 text-[color:var(--primary)]" aria-hidden /> Validade legal CFM</li>
           </ul>
         </section>

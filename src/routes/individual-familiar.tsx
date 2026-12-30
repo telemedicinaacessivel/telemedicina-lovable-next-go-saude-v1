@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   Stethoscope, Clock, ShieldCheck, Pill, BadgeCheck,
-  Check, Menu, X, MessageCircle, Sparkles, ShieldPlus, HandHeart,
+  Check, Menu, X, Mail, Sparkles, ShieldPlus, HandHeart,
 } from "lucide-react";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
@@ -83,7 +83,7 @@ export const Route = createFileRoute("/individual-familiar")({
                   name: "Quais serviços estão incluídos nos planos da NextGo Saúde?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "Nossos planos oferecem Pronto Atendimento 24h, agendamento de consultas com mais de 30 especialidades médicas, Telepsicologia e Telenutrição, emissão de receitas, atestados e pedidos de exame, e Clube de Descontos com até 80% em medicamentos.",
+                    text: "Nossos planos oferecem Pronto Atendimento 24h, agendamento de consultas com mais de 20 especialidades médicas, Telepsicologia e Telenutrição, emissão de receitas, atestados e pedidos de exame, e Clube de Descontos com até 80% em medicamentos.",
                   },
                 },
                 {
@@ -104,9 +104,8 @@ export const Route = createFileRoute("/individual-familiar")({
   component: Index,
 });
 
-const WA_BASE = "https://wa.me/5531991150689";
-const WHATSAPP = `${WA_BASE}?text=Quero%20conhecer%20a%20Next%20Go%20Telemedicina`;
-const WHATSAPP_SUBSCRIBE = `${WA_BASE}?text=Quero%20assinar%20a%20Next%20Go%20Telemedicina`;
+// WhatsApp (31) 99115-0689 desligado temporariamente em 30/12/2026: contato por e-mail.
+const CONTACT_EMAIL = "mailto:telemedicinaacessivel@gmail.com?subject=Quero%20conhecer%20a%20Next%20Go%20Telemedicina";
 
 function Navbar() {
   const { requestLead } = useLeadCapture();
@@ -127,8 +126,8 @@ function Navbar() {
             <li key={l.href}><a className="hover:text-foreground transition" href={l.href}>{l.label}</a></li>
           ))}
         </ul>
-        <button onClick={() => requestLead(WHATSAPP, "navbar_whatsapp")} className="hidden md:inline-flex items-center gap-2 bg-[var(--whatsapp)] text-white px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition shadow-soft">
-          <MessageCircle className="w-4 h-4" /> WhatsApp
+        <button onClick={() => requestLead(CONTACT_EMAIL, "navbar_email")} className="hidden md:inline-flex items-center gap-2 gradient-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition shadow-soft">
+          <Mail className="w-4 h-4" /> Fale conosco
         </button>
         <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X /> : <Menu />}
@@ -139,8 +138,8 @@ function Navbar() {
           {links.map(l => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="block text-sm font-medium">{l.label}</a>
           ))}
-          <button onClick={() => { setOpen(false); requestLead(WHATSAPP, "navbar_mobile_whatsapp"); }} className="inline-flex items-center gap-2 bg-[var(--whatsapp)] text-white px-4 py-2 rounded-full text-sm font-semibold">
-            <MessageCircle className="w-4 h-4" /> WhatsApp
+          <button onClick={() => { setOpen(false); requestLead(CONTACT_EMAIL, "navbar_mobile_email"); }} className="inline-flex items-center gap-2 gradient-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold">
+            <Mail className="w-4 h-4" /> Fale conosco
           </button>
         </div>
       )}
@@ -184,8 +183,8 @@ function Hero() {
             <a href="#planos" className="pulse-cta gradient-primary text-primary-foreground font-semibold px-7 py-4 rounded-full shadow-soft hover:scale-[1.02] transition">
               Assinar Agora
             </a>
-            <button onClick={() => requestLead(WHATSAPP, "hero_whatsapp")} className="inline-flex items-center gap-2 border border-border bg-card px-6 py-4 rounded-full font-semibold hover:bg-accent transition">
-              <MessageCircle className="w-4 h-4" /> Falar com a equipe
+            <button onClick={() => requestLead(CONTACT_EMAIL, "hero_email")} className="inline-flex items-center gap-2 border border-border bg-card px-6 py-4 rounded-full font-semibold hover:bg-accent transition">
+              <Mail className="w-4 h-4" /> Falar com a equipe
             </button>
           </div>
           <div className="mt-8 flex items-center gap-5 text-xs text-muted-foreground">
@@ -224,7 +223,7 @@ function Benefits() {
   const items = [
     { icon: Sparkles, title: "Pronto Atendimento sem carência", desc: "O Pronto Atendimento 24h libera assim que a primeira mensalidade é confirmada. Consultas com especialistas podem ter carência, que varia conforme o plano escolhido — e o Premium é totalmente sem carência." },
     { icon: Pill, title: "Clube de Descontos para o dia a dia", desc: "Economize em medicamentos, exames laboratoriais e de imagem, academias, cinemas e lojas. Mais de 30 mil estabelecimentos parceiros em todo o Brasil, com descontos de até 80%." },
-    { icon: Stethoscope, title: "Mais de 30 especialidades", desc: "Além de clínico geral à sua disposição em tempo integral, todos os dias do ano, você conta com uma rede de especialistas dentre psicólogos, psiquiatras, dermatologistas, pediatras, nutricionistas, endocrinologista, geriatras, cardiologistas e muitas outras." },
+    { icon: Stethoscope, title: "Mais de 20 especialidades", desc: "Além de clínico geral à sua disposição em tempo integral, todos os dias do ano, você conta com uma rede de especialistas dentre psicólogos, psiquiatras, dermatologistas, pediatras, nutricionistas, endocrinologista, geriatras, cardiologistas e muitas outras." },
   ];
   return (
     <section id="beneficios" className="py-20 md:py-28">
@@ -286,7 +285,7 @@ function WhyTelemedicine() {
       desc: "Acesso a médicos quando você precisar, sem fila e sem burocracia.",
       bullets: [
         "Consulta médica sem horas de espera na fila do posto",
-        "Acesso a mais de 30 especialidades por um preço fixo mensal",
+        "Acesso a mais de 20 especialidades por um preço fixo mensal",
         "Clube de Descontos com até 80% off em medicamentos, exames e mais",
         "Pronto Atendimento ilimitado 24h por dia — sem surpresas no fim do mês",
         "Cabe no bolso: a partir de R$ 29,90/mês",
@@ -383,7 +382,7 @@ const PLAN_TIERS = [
     desc: "Inclui acesso a especialistas.",
     features: [
       "Tudo do Intermediário",
-      "Acesso a 30+ especialidades médicas",
+      "Acesso a +20 especialidades médicas",
       "Encaminhamento para especialistas",
       "Coparticipação de R$29,90 apenas em Nutrição e Psicologia",
     ],
@@ -526,17 +525,17 @@ function FAQ() {
   const faqs = [
     { q: "O que é a NextGo Saúde?", a: "A NextGo Saúde é a sua plataforma de telemedicina completa, que te conecta com médicos de diversas especialidades, psicólogos e nutricionistas de onde você estiver, a hora que precisar. Nosso objetivo é melhorar a sua vida e a da sua família, oferecendo acesso fácil e rápido a serviços de saúde de qualidade a preços justos. Chega de filas e burocracia, a saúde está na palma da sua mão!" },
     { q: "Como funciona a telemedicina da NextGo Saúde?", a: "A telemedicina é como uma consulta médica normal, só que realizada à distância usando a internet. Você pode conversar com médicos, tirar dúvidas, receber diagnósticos e até acompanhamento médico sem sair de casa. É tudo feito por vídeo chamada através da nossa plataforma." },
-    { q: "Quais serviços estão incluídos nos planos da NextGo Saúde?", a: "Nossos planos oferecem uma variedade de serviços para cuidar da sua saúde, do Básico ao Premium: Pronto Atendimento 24h por dia, 7 dias por semana, com tempo de espera médio de apenas 8 minutos; agendamento de consultas com mais de 30 especialidades médicas (adulto e infantil); Telepsicologia e Telenutrição sem necessidade de encaminhamento; emissão de receitas, atestados e pedidos de exame; histórico completo de atendimento; encaminhamento para especialistas da rede; e Clube de Descontos com até 80% em medicamentos nas principais farmácias (Raia, Pague Menos, Araújo), exames (Hermes Pardini, São Marcos) e diversas lojas como Magalu, Petz e Netshoes." },
+    { q: "Quais serviços estão incluídos nos planos da NextGo Saúde?", a: "Nossos planos oferecem uma variedade de serviços para cuidar da sua saúde, do Básico ao Premium: Pronto Atendimento 24h por dia, 7 dias por semana, com tempo de espera médio de apenas 8 minutos; agendamento de consultas com mais de 20 especialidades médicas (adulto e infantil); Telepsicologia e Telenutrição sem necessidade de encaminhamento; emissão de receitas, atestados e pedidos de exame; histórico completo de atendimento; encaminhamento para especialistas da rede; e Clube de Descontos com até 80% em medicamentos nas principais farmácias (Raia, Pague Menos, Araújo), exames (Hermes Pardini, São Marcos) e diversas lojas como Magalu, Petz e Netshoes." },
     { q: "Quais são as especialidades médicas disponíveis?", a: "Especialidades disponíveis para você e sua família: Psicologia adulto; Psicologia Infantil (incluindo TEA)a partir de 4 anos; Psiquiatria adulto a partir de 16 anos; Nutrição (adulto e infantil); Dermatologia –(adulto e infantil); Cardiologia (adulto e infantil); Clínico da Família; Clínico Geral; Endocrinologia a partir de 16 anos; Geriatria +6; Ginecologia a partir de 12 anos; Neurologia  a partir de 14 anos; Ortopedia –(adulto e infantil); Otorrinolaringologia (adulto e infantil a partir de 6 anos); Pediatria; Traumatologia (adulto e infantil); Urologia (adulto e infantil)" },
     { q: "Como agendar uma consulta?", a: "É super fácil! Agende suas consultas de especialista pela nossa plataforma, acessível pelo site. Basta fazer login, selecionar a especialidade e escolher o melhor horário. Para o pronto atendimento o acesso é imediato, sem agendamento." },
     { q: "Como acessar minha conta?", a: "Acesse diretamente pela nossa plataforma no site https://app.nextgosaude.com.br/. Se preferir, adicione o link à tela inicial do seu celular para acessar com um toque, como se fosse um atalho rápido." },
     { q: "Como funciona o pronto atendimento?", a: "É só acessar a plataforma pelo site e você será atendido em poucos minutos por um médico para te ajudar com a urgência. O tempo de espera médio é de apenas 8 minutos!" },
     { q: "Depois de quanto tempo posso usar todos os serviços?", a: "O Pronto Atendimento 24h e o Clube de Descontos podem ser usados imediatamente após o pagamento da primeira mensalidade, em todos os planos. Para consultas com especialistas, psicólogos e nutricionistas: no plano Avançado, a carência é de 60 dias no Individual e 30 dias no Familiar; no plano Premium não há carência — ele já inclui 2 atendimentos mensais com Psicólogo e 1 atendimento a cada 90 dias com Nutricionista por vida." },
-    { q: "Terei que pagar alguma taxa extra nas consultas?", a: "Na maioria das especialidades não há taxa extra além da mensalidade. Apenas para consultas de Psicologia e Nutrição há coparticipação por consulta, paga no momento do agendamento: R$ 69,90 no plano Individual Avançado e R$ 29,90 no Familiar Avançado. No Premium, as consultas inclusas (2/mês com Psicologia e 1 a cada 90 dias com Nutrição) já estão liberadas sem coparticipação — você só paga se exceder o uso incluído" },
+    { q: "Terei que pagar alguma taxa extra nas consultas?", a: "Na maioria das especialidades não há taxa extra além da mensalidade. Apenas para consultas de Psicologia e Nutrição há coparticipação por consulta, paga no momento do agendamento: R$ 29,90 nos planos Avançado Individual e Avançado Familiar. No Premium, as consultas inclusas (2/mês com Psicologia e 1 a cada 90 dias com Nutrição) já estão liberadas sem coparticipação — você só paga se exceder o uso incluído" },
     { q: "Como funciona o Clube de Descontos?", a: "Ao assinar qualquer plano, você ganha acesso automático ao Clube de Descontos. Basta apresentar sua identificação de membro nos parceiros conveniados para aproveitar descontos em medicamentos, exames, produtos naturais, academias e diversas outras lojas." },
     { q: "Posso incluir minha família no plano?", a: "Com certeza! Nossos planos são ideais para a família, com opções para diferentes números de vidas. No cadastro, você inclui todos os seus dependentes." },
     { q: "E se eu precisar cancelar o plano?", a: "O cancelamento é simples e sem burocracia: você pode cancelar direto pela plataforma. Também é automático em caso de suspensão do pagamento — fique atento para não perder seus acessos e não ser afetado por nova carência ao readerir. Nossos planos não têm fidelidade." },
-    { q: "O que acontece se eu não puder comparecer a uma consulta agendada?", a: "Cancelamentos devem ser feitos com pelo menos 24 horas de antecedência pela plataforma. Se for cancelado com menos de 24 horas, será cobrada uma multa de R$ 70,00. Em situações especiais, você pode solicitar reembolso ao nosso suporte." },
+    { q: "O que acontece se eu não puder comparecer a uma consulta agendada?", a: "Cancelamentos devem ser feitos com pelo menos 48 horas de antecedência pela plataforma. Se você faltar ou cancelar com menos de 48 horas, será cobrada uma multa de R$ 69,90. Em situações especiais, você pode solicitar reembolso ao nosso suporte." },
     { q: "A plataforma é segura?", a: "Sim! Nossa plataforma é estável e segura, com mais de 99,9% de tempo de funcionamento. Todos os dados são tratados com privacidade e confidencialidade, seguindo a Lei Geral de Proteção de Dados (LGPD)." },
     { q: "E se minha internet cair durante uma consulta?", a: "Imprevistos acontecem. Se sua internet cair ou a plataforma apresentar problema, entre em contato com nosso suporte para que possamos te ajudar a retomar o atendimento sem prejuízos." },
     { q: "Para quem a NextGo Saúde é indicada?", a: "Para todos que buscam atendimento médico de qualidade, rápido e acessível: quem quer acesso a diversas especialidades sem sair de casa; quem precisa de pronto atendimento a qualquer hora; quem quer economizar com consultas, exames e medicamentos; quem mora longe de hospitais e UPAs; e brasileiros que moram fora do país e se sentem inseguros com atendimento médico em outros idiomas." },
@@ -588,7 +587,6 @@ function Footer() {
         <div>
           <h3 className="font-semibold mb-3">Contato e legal</h3>
           <ul className="space-y-2 text-sm opacity-80">
-            <li><FooterWhatsLink /></li>
             <li><a href="mailto:telemedicinaacessivel@gmail.com">telemedicinaacessivel@gmail.com</a></li>
             <li><a href="/termos" className="hover:underline">Termos de Uso</a></li>
             <li><a href="/privacidade" className="hover:underline">Política de Privacidade</a></li>
@@ -603,22 +601,13 @@ function Footer() {
   );
 }
 
-function FooterWhatsLink() {
+function FloatingContact() {
   const { requestLead } = useLeadCapture();
   return (
-    <button onClick={() => requestLead(WHATSAPP, "footer_whatsapp")} className="hover:underline text-left">
-      WhatsApp
-    </button>
-  );
-}
-
-function FloatingWhats() {
-  const { requestLead } = useLeadCapture();
-  return (
-    <button onClick={() => requestLead(WHATSAPP, "floating_whatsapp")}
-       className="fixed bottom-5 right-5 z-50 w-14 h-14 grid place-items-center rounded-full bg-[var(--whatsapp)] text-white shadow-soft pulse-cta hover:scale-105 transition"
-       aria-label="Falar no WhatsApp">
-      <MessageCircle className="w-6 h-6" />
+    <button onClick={() => requestLead(CONTACT_EMAIL, "floating_email")}
+       className="fixed bottom-5 right-5 z-50 w-14 h-14 grid place-items-center rounded-full gradient-primary text-primary-foreground shadow-soft pulse-cta hover:scale-105 transition"
+       aria-label="Falar por e-mail">
+      <Mail className="w-6 h-6" />
     </button>
   );
 }
@@ -633,7 +622,7 @@ function Index() {
       <Pricing />
       <FAQ />
       <Footer />
-      <FloatingWhats />
+      <FloatingContact />
     </main>
   );
 }
