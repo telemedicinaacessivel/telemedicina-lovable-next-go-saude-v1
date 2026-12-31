@@ -348,7 +348,7 @@ function Plans() {
       name: "Corporativo",
       scope: "+30 vidas ou Customizado",
       price: "Sob consulta",
-      features: common,
+      features: [...common, "Opção Avançado: especialistas, psicologia e nutrição"],
       cta: "Falar com Especialista",
       onClick: scrollToForm,
     },
@@ -531,6 +531,30 @@ function validate(f: FormState): Partial<Record<keyof FormState, string>> {
   return e;
 }
 
+const CHALLENGE_LABELS: Record<string, string> = {
+  "absenteismo": "Reduzir absenteísmo",
+  "baixo-custo": "Oferecer benefício de baixo custo",
+  "nr-01": "Cumprir a NR-01",
+};
+
+type QuoteData = { name: string; email: string; phone: string; company: string; employees: string; challenge: string };
+
+/** Monta o e-mail de cotação para o visitante enviar pelo próprio aplicativo de e-mail. */
+function quoteMailto(d: QuoteData) {
+  const subject = `Pedido de cotação - ${d.company}`;
+  const body = [
+    "Olá! Gostaria de receber uma cotação de telemedicina para a minha empresa.",
+    "",
+    `Nome: ${d.name}`,
+    `Empresa: ${d.company}`,
+    `E-mail: ${d.email}`,
+    `WhatsApp: ${maskPhone(d.phone)}`,
+    `Número de funcionários: ${d.employees}`,
+    `Principal desafio: ${CHALLENGE_LABELS[d.challenge] ?? d.challenge}`,
+  ].join("\r\n");
+  return `mailto:telemedicinaacessivel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 function LeadForm() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
@@ -567,13 +591,6 @@ function LeadForm() {
         source: "telemedicina-empresarial",
         submittedAt: new Date().toISOString(),
       };
-      try {
-        const KEY = "b2b_leads";
-        const raw = localStorage.getItem(KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        arr.push(payload);
-        localStorage.setItem(KEY, JSON.stringify(arr));
-      } catch {}
       // GTM event
       try {
         const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
@@ -585,7 +602,7 @@ function LeadForm() {
           challenge: payload.challenge,
         });
       } catch {}
-      await new Promise(r => setTimeout(r, 400));
+      window.location.href = quoteMailto(payload);
       setSuccess(true);
     } finally {
       setSubmitting(false);
@@ -598,10 +615,12 @@ function LeadForm() {
         <div className="w-14 h-14 grid place-items-center rounded-full gradient-primary text-primary-foreground mx-auto">
           <Check className="w-7 h-7" />
         </div>
-        <h3 className="mt-5 font-display text-2xl font-bold">Recebemos sua solicitação!</h3>
+        <h3 className="mt-5 font-display text-2xl font-bold">Falta só enviar o e-mail</h3>
         <p className="mt-3 text-muted-foreground">
-          Nosso time corporativo vai analisar o perfil da sua empresa e entrar em contato pelo
-          WhatsApp <strong>{maskPhone(form.phone)}</strong> em até 1 dia útil com uma cotação sob medida.
+          Abrimos o seu aplicativo de e-mail com o pedido pronto. Clique em <strong>Enviar</strong> para
+          concluir. Se nada abriu, escreva para{" "}
+          <a href={quoteMailto(form)} className="text-primary font-semibold hover:underline">telemedicinaacessivel@gmail.com</a>{" "}
+          com o nome da empresa e o número de funcionários. Respondemos em até 1 dia útil.
         </p>
       </div>
     );
@@ -725,7 +744,7 @@ function LeadForm() {
         disabled={submitting}
         className="w-full md:w-auto inline-flex items-center justify-center gap-2 gradient-primary text-primary-foreground font-semibold px-8 py-4 rounded-full shadow-soft hover:scale-[1.02] transition disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {submitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Enviando…</> : "Receber Cotação Personalizada"}
+        {submitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Abrindo…</> : "Pedir cotação por e-mail"}
       </button>
       <p className="text-xs text-muted-foreground">
         Resposta em até 1 dia útil. Seus dados são tratados em conformidade com a LGPD e nunca

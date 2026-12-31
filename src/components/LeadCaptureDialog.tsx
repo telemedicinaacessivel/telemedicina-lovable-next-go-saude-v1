@@ -1,5 +1,4 @@
 import { useCallback } from "react";
-import { useNavigate } from "@tanstack/react-router";
 
 const LEAD_STORAGE_KEY = "ngs_lead_v1";
 
@@ -29,18 +28,19 @@ export { LEAD_STORAGE_KEY };
 
 /**
  * Returns `requestLead(url, label)`:
- * Always navigates to `/start?next=...&label=...` (a real pageview for Ads tracking).
- * The /start page handles the final redirect — in the same tab — only after
- * the user submits a valid lead form.
+ * Registra o clique no GTM e abre o destino direto (checkout ou e-mail).
+ * Antes passava por `/start`, que dependia do banco de leads (pausado desde 15/08/2026)
+ * e impedia o visitante de chegar ao destino.
  */
 export function useLeadCapture() {
-  const navigate = useNavigate();
   const requestLead = useCallback((url: string, label?: string) => {
-    void navigate({
-      to: "/start",
-      search: { next: url, label: label ?? "" },
-    });
-  }, [navigate]);
+    try {
+      const w = window as unknown as { dataLayer?: Array<Record<string, unknown>> };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: "lead_click", lead_destination: label ?? "" });
+    } catch { /* ignore */ }
+    window.location.href = url;
+  }, []);
 
   return { requestLead };
 }
